@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ce24bd ($CE) — a next-generation crypto project.">
+  <title>Ce24bd — $CE</title>
+  <style>
+    :root {
+      --gold:#f5c95a;
+      --gold2:#fff0a6;
+      --bg:#050505;
+      --panel:#0d0d0d;
+      --muted:#9d9d9d;
+      --line:rgba(245,201,90,.18);
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color:#fff; background:
+        radial-gradient(circle at 50% 0%, rgba(245,201,90,.12), transparent 35%),
+        var(--bg);
+      line-height:1.6;
+    }
+    a { color:inherit; text-decoration:none; }
+    .container { width:min(1120px,92%); margin:auto; }
+    header {
+      position:fixed; top:0; width:100%; z-index:10;
+      background:rgba(5,5,5,.72); backdrop-filter:blur(16px);
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    nav { height:76px; display:flex; align-items:center; justify-content:space-between; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.4px; }
+    .brand img { width:40px; height:40px; border-radius:50%; object-fit:cover; }
+    .brand span { color:var(--gold); }
+    .links { display:flex; gap:28px; color:#c9c9c9; font-size:14px; }
+    .links a:hover { color:var(--gold); }
+    .btn {
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      padding:13px 20px; border-radius:12px; border:1px solid var(--gold);
+      background:linear-gradient(135deg,#f8d36c,#c8962f); color:#090909;
+      font-weight:800; box-shadow:0 8px 30px rgba(245,201,90,.15);
+    }
+    .btn.secondary { background:transparent; color:#fff; box-shadow:none; border-color:#333; }
+    .hero { min-height:100vh; display:grid; place-items:center; padding:130px 0 80px; text-align:center; }
+    .logo-wrap {
+      width:190px; height:190px; margin:0 auto 28px; border-radius:50%;
+      box-shadow:0 0 80px rgba(245,201,90,.18);
+      animation:float 5s ease-in-out infinite;
+    }
+    .logo-wrap img { width:100%; height:100%; object-fit:cover; border-radius:50%; }
+    @keyframes float { 50% { transform:translateY(-9px); } }
+    .eyebrow { color:var(--gold); text-transform:uppercase; letter-spacing:4px; font-size:12px; font-weight:800; }
+    h1 { font-size:clamp(48px,9vw,92px); line-height:.95; margin:14px 0 20px; letter-spacing:-4px; }
+    h1 span { background:linear-gradient(90deg,#fff,var(--gold2),var(--gold)); -webkit-background-clip:text; color:transparent; }
+    .hero p { max-width:680px; margin:0 auto 30px; color:#aaa; font-size:18px; }
+    .actions { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+    section { padding:95px 0; }
+    .section-title { font-size:38px; margin-bottom:12px; }
+    .section-sub { color:var(--muted); max-width:650px; margin-bottom:38px; }
+    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .card {
+      background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.015));
+      border:1px solid var(--line); border-radius:20px; padding:28px;
+    }
+    .card h3 { margin-bottom:8px; color:#fff; }
+    .card p { color:#999; font-size:15px; }
+    .icon { font-size:28px; margin-bottom:18px; }
+    .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:28px; }
+    .stat { padding:24px; border:1px solid #1d1d1d; border-radius:16px; background:#0a0a0a; }
+    .stat strong { display:block; font-size:27px; color:var(--gold); }
+    .stat span { color:#777; font-size:13px; }
+    .roadmap { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .phase { position:relative; }
+    .phase b { color:var(--gold); font-size:13px; text-transform:uppercase; letter-spacing:1px; }
+    .phase ul { list-style:none; margin-top:16px; color:#aaa; }
+    .phase li { padding:7px 0; }
+    .phase li::before { content:"✓"; color:var(--gold); margin-right:9px; }
+    .cta {
+      text-align:center; padding:65px 25px; border:1px solid var(--line);
+      border-radius:28px; background:radial-gradient(circle at center,rgba(245,201,90,.1),transparent 60%);
+    }
+    .cta h2 { font-size:42px; margin-bottom:12px; }
+    footer { padding:35px 0; border-top:1px solid #151515; color:#777; font-size:13px; }
+    .footer-row { display:flex; justify-content:space-between; gap:20px; align-items:center; }
+    @media(max-width:800px) {
+      .links { display:none; }
+      .grid,.roadmap { grid-template-columns:1fr; }
+      .stats { grid-template-columns:repeat(2,1fr); }
+      h1 { letter-spacing:-2px; }
+    }
+    @media(max-width:480px) {
+      .stats { grid-template-columns:1fr; }
+      .logo-wrap { width:145px; height:145px; }
+      section { padding:70px 0; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <nav>
+      <a class="brand" href="#home"><img src="logo.png" alt="Ce24bd logo"><span>Ce24bd</span></a>
+      <div class="links">
+        <a href="#about">About</a>
+        <a href="#token">Token</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#community">Community</a>
+      </div>
+      <a class="btn" href="#community">Join $CE</a>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <div class="container">
+      <div class="logo-wrap"><img src="logo.png" alt="Ce24bd $CE logo"></div>
+      <div class="eyebrow">The next chapter of Web3</div>
+      <h1>Meet <span>Ce24bd</span></h1>
+      <p>A bold crypto project built around the $CE token, community participation and a forward-looking Web3 ecosystem.</p>
+      <div class="actions">
+        <a class="btn" href="#token">Explore $CE</a>
+        <a class="btn secondary" href="#about">Learn More</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">Built for the next wave.</h2>
+      <p class="section-sub">Ce24bd combines a distinctive identity with a community-first crypto vision. The site is ready for your official token details, links and ecosystem information.</p>
+      <div class="grid">
+        <article class="card"><div class="icon">⚡</div><h3>Fast Vision</h3><p>A clean, modern foundation designed to communicate your project clearly.</p></article>
+        <article class="card"><div class="icon">🌐</div><h3>Web3 Native</h3><p>Built for token communities, on-chain products and future ecosystem integrations.</p></article>
+        <article class="card"><div class="icon">🤝</div><h3>Community First</h3><p>Turn holders and supporters into an active community around the $CE brand.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="token">
+    <div class="container">
+      <h2 class="section-title">$CE Token</h2>
+      <p class="section-sub">Replace the placeholder values below with your official token information when available.</p>
+      <div class="stats">
+        <div class="stat"><strong>$CE</strong><span>Token ticker</span></div>
+        <div class="stat"><strong>—</strong><span>Total supply</span></div>
+        <div class="stat"><strong>—</strong><span>Chain</span></div>
+        <div class="stat"><strong>—</strong><span>Contract</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="roadmap">
+    <div class="container">
+      <h2 class="section-title">Roadmap</h2>
+      <p class="section-sub">A flexible roadmap structure you can customize as Ce24bd develops.</p>
+      <div class="roadmap">
+        <article class="card phase"><b>Phase 01 — Foundation</b><ul><li>Brand launch</li><li>Community growth</li><li>Website release</li></ul></article>
+        <article class="card phase"><b>Phase 02 — Expansion</b><ul><li>Token ecosystem</li><li>Community campaigns</li><li>Partnerships</li></ul></article>
+        <article class="card phase"><b>Phase 03 — Ecosystem</b><ul><li>Product integrations</li><li>Global community</li><li>Long-term development</li></ul></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="community">
+    <div class="container">
+      <div class="cta">
+        <div class="eyebrow">Ce24bd • $CE</div>
+        <h2>Build the future with us.</h2>
+        <p class="section-sub" style="margin:0 auto 25px;">Connect your official social channels and community links here.</p>
+        <div class="actions">
+          <a class="btn" href="#" onclick="alert('Add your official community URL here.'); return false;">Community</a>
+          <a class="btn secondary" href="#" onclick="alert('Add your official X URL here.'); return false;">X / Twitter</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-row">
+    <div>© 2026 Ce24bd. All rights reserved.</div>
+    <div>$CE • Web3 Project</div>
+  </div>
+</footer>
+</body>
+</html>
